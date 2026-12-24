@@ -1,0 +1,35 @@
+@page
+@model GiveAid.Pages.ProgramsModel
+@{ ViewData["Title"] = "Programs"; }
+<section class="page-hero"><div class="container-wide page-heading"><span class="eyebrow">What we're doing</span><h1>Programs with purpose</h1><p>Discover current initiatives focused on education, health care and support for vulnerable children.</p></div></section>
+<section class="section"><div class="container-wide cause-grid">
+<article class="cause-card"><div class="cause-image"></div><div class="cause-body"><h3>School Readiness</h3><p>Uniforms, supplies and tutoring for 600 children beginning the school year.</p><div class="cause-meta"><strong>Education</strong><span>12 weeks</span></div></div></article>
+<article class="cause-card"><div class="cause-image"></div><div class="cause-body"><h3>Mobile Health Clinic</h3><p>Preventive care and basic medicines delivered to remote communities.</p><div class="cause-meta"><strong>Health care</strong><span>Ongoing</span></div></div></article>
+<article class="cause-card"><div class="cause-image"></div><div class="cause-body"><h3>Inclusive Learning</h3><p>Adaptive teaching and resources for children with special needs.</p><div class="cause-meta"><strong>Children</strong><span>18 weeks</span></div></div></article>
+<article class="cause-card"><div class="cause-image"></div><div class="cause-body"><h3>Family Support</h3><p>Food assistance and emergency planning for vulnerable households.</p><div class="cause-meta"><strong>Community</strong><span>Ongoing</span></div></div></article>
+</div></section>
+<section class="section section-soft">
+    <div class="container-wide content-grid">
+        <div class="panel">
+            <h2>Join an upcoming programme</h2>
+            <p>Tell our team which initiative you would like to take part in. We will follow up with dates and next steps.</p>
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="form-success" role="status">@Model.SuccessMessage</div>
+            }
+            <form method="post" asp-page-handler="Interest">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                <div class="form-grid">
+                    <div class="field"><label asp-for="Interest.FullName">Full name</label><input asp-for="Interest.FullName" autocomplete="name" /><span asp-validation-for="Interest.FullName" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Interest.Email">Email address</label><input asp-for="Interest.Email" autocomplete="email" /><span asp-validation-for="Interest.Email" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Interest.Phone">Phone <span class="optional-label">(optional)</span></label><input asp-for="Interest.Phone" autocomplete="tel" /><span asp-validation-for="Interest.Phone" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Interest.Programme">Programme</label><select asp-for="Interest.Programme"><option value="">Select a programme</option><option>School Readiness</option><option>Mobile Health Clinic</option><option>Inclusive Learning</option><option>Family Support</option></select><span asp-validation-for="Interest.Programme" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Interest.Availability">Availability</label><select asp-for="Interest.Availability"><option value="">Select availability</option><option>Weekdays</option><option>Weekends</option><option>Flexible</option></select><span asp-validation-for="Interest.Availability" class="field-error"></span></div>
+                    <div class="field full"><label asp-for="Interest.Message">Anything else we should know? <span class="optional-label">(optional)</span></label><textarea asp-for="Interest.Message"></textarea><span asp-validation-for="Interest.Message" class="field-error"></span></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Register my interest</button>
+            </form>
+        </div>
+        <aside class="panel"><h3>What happens next?</h3><p>Your interest is sent to our programme team. They can contact you with schedules, participation details and any preparation needed.</p><a asp-page="/HelpCentre">Have a question? Raise a query</a></aside>
+    </div>
+</section>

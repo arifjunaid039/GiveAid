@@ -1,0 +1,18 @@
+@page
+@model GiveAid.Pages.HelpCentreModel
+@{ ViewData["Title"] = "Help Centre"; }
+<section class="page-hero"><div class="container-wide page-heading"><span class="eyebrow">We're here to help</span><h1>Raise a query</h1><p>Ask a question, invite friends or request information about volunteering in an upcoming programme.</p></div></section>
+<section class="section"><div class="container-wide content-grid">
+<div class="panel"><h2>Send an enquiry</h2>
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+<div class="form-success" role="status">@Model.SuccessMessage</div>
+}
+<form method="post"><div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+<div class="form-grid"><div class="field"><label asp-for="Input.Name">Full name</label><input asp-for="Input.Name" autocomplete="name" /><span asp-validation-for="Input.Name" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Email">Email address</label><input asp-for="Input.Email" autocomplete="email" /><span asp-validation-for="Input.Email" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Topic">Topic</label><select asp-for="Input.Topic"><option>General enquiry</option><option>Donation</option><option>Volunteer interest</option><option>Invite friends</option><option>NGO partnership</option></select><span asp-validation-for="Input.Topic" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Phone">Phone</label><input asp-for="Input.Phone" autocomplete="tel" /><span asp-validation-for="Input.Phone" class="field-error"></span></div>
+<div class="field full"><label asp-for="Input.Message">Your message</label><textarea asp-for="Input.Message"></textarea><span asp-validation-for="Input.Message" class="field-error"></span></div></div><button class="btn btn-primary" type="submit">Send enquiry</button></form></div>
+<aside class="panel"><h3>Quick answers</h3><p><strong>How are funds allocated?</strong><br>Each project is reviewed by our programme team and partner NGO.</p><p><strong>Can I volunteer?</strong><br>Yes. Select “Volunteer interest” in the enquiry form.</p><p><strong>Do you provide receipts?</strong><br>A receipt can be sent to the email used during donation.</p><p><strong>Want to share our work?</strong><br><a asp-page="/Invite">Send an invitation to a friend.</a></p></aside>
+</div></section>

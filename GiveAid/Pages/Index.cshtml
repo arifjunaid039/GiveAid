@@ -1,0 +1,94 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="container-wide hero-inner">
+        <div class="hero-copy">
+            <span class="eyebrow">Transparent giving. Real impact.</span>
+            <h1>Help today.<br><em>Change tomorrow.</em></h1>
+            <p>Support trusted, community-led programmes in education, healthcare and welfare. Every donation is directed toward a clear and measurable need.</p>
+            <div class="hero-actions">
+                <a asp-page="/Donate" class="btn btn-primary">Donate now</a>
+                <a asp-page="/About" class="btn btn-outline">Learn about us</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-photo"></div>
+            <div class="impact-card">
+                <strong>$284k</strong>
+                <span>Raised for this year's programmes</span>
+                <div class="progress"><span></span></div>
+                <span>82% of annual goal</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="trust">
+    <div class="container-wide trust-inner">
+        <div class="trust-title">Supported by</div>
+        <div class="partner-name">Northstar</div>
+        <div class="partner-name">Luma</div>
+        <div class="partner-name">Evergreen</div>
+        <div class="partner-name">Horizon</div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container-wide">
+        <div class="section-heading">
+            <div><span class="eyebrow">Choose a cause</span><h2>Where change begins</h2></div>
+            <a asp-page="/Donate" class="btn btn-outline">View all causes</a>
+        </div>
+        <div class="cause-grid">
+            <article class="cause-card">
+                <div class="cause-image"></div><div class="cause-body">
+                    <h3>Children's welfare</h3><p>Safe learning spaces, meals and brighter futures for every child.</p>
+                    <div class="cause-meta"><strong>$68,240 raised</strong><span>72% funded</span></div>
+                </div>
+            </article>
+            <article class="cause-card">
+                <div class="cause-image"></div><div class="cause-body">
+                    <h3>Healthcare access</h3><p>Mobile clinics and essential medicine for underserved families.</p>
+                    <div class="cause-meta"><strong>$51,800 raised</strong><span>64% funded</span></div>
+                </div>
+            </article>
+            <article class="cause-card">
+                <div class="cause-image"></div><div class="cause-body">
+                    <h3>Education support</h3><p>Books, scholarships and training that open doors to opportunity.</p>
+                    <div class="cause-meta"><strong>$92,100 raised</strong><span>88% funded</span></div>
+                </div>
+            </article>
+            <article class="cause-card">
+                <div class="cause-image"></div><div class="cause-body">
+                    <h3>Community care</h3><p>Food, shelter and dignity for vulnerable people in our communities.</p>
+                    <div class="cause-meta"><strong>$44,620 raised</strong><span>58% funded</span></div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="about-strip">
+    <div class="container-wide about-grid">
+        <div class="about-image"></div>
+        <div class="about-copy">
+            <span class="eyebrow">About GiveAid</span>
+            <h2>Working together for a fairer world.</h2>
+            <p>We partner with local NGOs and community leaders to deliver transparent, measurable support where it matters most.</p>
+            <div class="stats">
+                <div class="stat"><strong>42</strong><span>Active projects</span></div>
+                <div class="stat"><strong>18k</strong><span>Lives reached</span></div>
+                <div class="stat"><strong>26</strong><span>NGO partners</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container-wide cta-band">
+    <h2>Every contribution can become someone's turning point.</h2>
+    <a asp-page="/Donate" class="btn btn-primary">Make a donation</a>
+</div>

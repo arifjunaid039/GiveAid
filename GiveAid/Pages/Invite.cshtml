@@ -1,0 +1,30 @@
+@page
+@model GiveAid.Pages.InviteModel
+@{
+    ViewData["Title"] = "Invite a friend";
+}
+<section class="page-hero">
+    <div class="container-wide page-heading"><span class="eyebrow">Spread the word</span><h1>Invite a friend</h1><p>Share GiveAid's work with someone who cares about stronger, healthier communities.</p></div>
+</section>
+<section class="section">
+    <div class="container-wide content-grid">
+        <div class="panel">
+            <h2>Send an invitation</h2>
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <div class="form-success" role="status">@Model.SuccessMessage</div>
+            }
+            <p class="form-note">We send one invitation email to the address you provide and keep a delivery record. Configure SMTP in the server environment before enabling delivery.</p>
+            <form method="post">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                <div class="form-grid">
+                    <div class="field"><label asp-for="Input.InviterName">Your name</label><input asp-for="Input.InviterName" autocomplete="name" /><span asp-validation-for="Input.InviterName" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Input.InviterEmail">Your email</label><input asp-for="Input.InviterEmail" autocomplete="email" /><span asp-validation-for="Input.InviterEmail" class="field-error"></span></div>
+                    <div class="field full"><label asp-for="Input.RecipientEmail">Friend's email address</label><input asp-for="Input.RecipientEmail" autocomplete="off" /><span asp-validation-for="Input.RecipientEmail" class="field-error"></span></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Send invitation</button>
+            </form>
+        </div>
+        <aside class="panel"><h3>Your invitation matters</h3><p>One personal invitation can introduce a friend to community-led education, healthcare and family support programmes.</p><a class="btn btn-outline" asp-page="/Programs">Explore our programmes</a></aside>
+    </div>
+</section>

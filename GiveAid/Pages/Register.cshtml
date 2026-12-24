@@ -1,0 +1,20 @@
+@page
+@model GiveAid.Pages.RegisterModel
+@{ ViewData["Title"] = "Join GiveAid"; }
+<section class="page-hero"><div class="container-wide page-heading"><span class="eyebrow">Join our community</span><h1>Become a supporter</h1><p>Tell us what you care about and stay connected with the programmes making a difference.</p></div></section>
+<section class="section"><div class="container-wide content-grid">
+<div class="panel"><h2>Personal information</h2>
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+<div class="form-success" role="status">@Model.SuccessMessage</div>
+}
+<form method="post"><div asp-validation-summary="ModelOnly" class="validation-summary"></div><div class="form-grid">
+<div class="field"><label asp-for="Input.FirstName">First name</label><input asp-for="Input.FirstName" autocomplete="given-name" /><span asp-validation-for="Input.FirstName" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.LastName">Last name</label><input asp-for="Input.LastName" autocomplete="family-name" /><span asp-validation-for="Input.LastName" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Email">Email address</label><input asp-for="Input.Email" autocomplete="email" /><span asp-validation-for="Input.Email" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Phone">Phone number <span class="optional-label">(optional)</span></label><input asp-for="Input.Phone" autocomplete="tel" /><span asp-validation-for="Input.Phone" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Profession">Profession</label><input asp-for="Input.Profession" autocomplete="organization-title" /><span asp-validation-for="Input.Profession" class="field-error"></span></div>
+<div class="field"><label asp-for="Input.Organization">Organization <span class="optional-label">(optional)</span></label><input asp-for="Input.Organization" autocomplete="organization" /><span asp-validation-for="Input.Organization" class="field-error"></span></div>
+<div class="field full"><label asp-for="Input.Interest">Area of interest</label><select asp-for="Input.Interest"><option>Children's welfare</option><option>Education</option><option>Healthcare</option><option>Community care</option><option>Volunteering</option></select><span asp-validation-for="Input.Interest" class="field-error"></span></div></div><button class="btn btn-primary" type="submit">Join as a supporter</button></form></div>
+<aside class="panel"><h3>Ways to get involved</h3><p>Choose the programmes that matter to you.</p><p>Share your volunteer interests with our team.</p><p>Reach out for information about current projects.</p></aside>
+</div></section>

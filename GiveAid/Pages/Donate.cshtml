@@ -1,0 +1,173 @@
+@page
+@model GiveAid.Pages.DonateModel
+@{
+    ViewData["Title"] = "Donate";
+}
+<style>
+.donate-page .panel{border-radius:14px;padding:2rem;border:1px solid #e3e8e6;box-shadow:0 6px 24px rgba(20,60,50,.07)}
+.donate-page .field{margin-bottom:1rem}
+.donate-page .field label{display:block;font-weight:600;margin-bottom:.35rem}
+.donate-page input,.donate-page select{width:100%;padding:.75rem .9rem;border:1px solid #c9d3d0;border-radius:8px;background:#fff;color:#1d2b27}
+.donate-page input:focus,.donate-page select:focus{outline:3px solid #bfe3d8;border-color:#13795b}
+.donate-page [aria-invalid="true"]{border-color:#c0392b}
+.donate-page .field-error{display:block;color:#c0392b;font-size:.85rem;margin-top:.25rem}
+.donate-page .payment-heading{border-top:1px solid #e3e8e6;padding-top:1.5rem;margin-top:1rem}
+.donate-page button[type=submit]{width:100%;padding:.9rem;font-weight:700;margin-top:.5rem}
+.donate-success{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem;margin-bottom:1.5rem;border-radius:12px;background:#e9f7f1;border:1px solid #9fd5c1;color:#10402f}
+.donate-success h3{margin:0 0 .25rem}
+.donate-success p{margin:0 0 .25rem}
+.donate-tick{flex:none;width:2.5rem;height:2.5rem;border-radius:50%;display:grid;place-items:center;background:#13795b;color:#fff;font-size:1.4rem}
+.donate-popup{border:0;border-radius:16px;padding:2rem;max-width:22rem;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.donate-popup::backdrop{background:rgba(0,0,0,.5)}
+.donate-popup .donate-tick{margin:0 auto 1rem}
+.donate-popup-actions{display:flex;flex-direction:column;gap:.65rem;margin-top:1.25rem}
+.donate-popup-actions .btn{width:100%}
+.donate-popup-actions .btn-outline{border:1px solid #13795b;color:#13795b}
+</style>
+<section class="page-hero">
+    <div class="container-wide page-heading"><span class="eyebrow">Make a difference</span><h1>Donate to a cause</h1><p>Choose an amount and a cause close to your heart. This demonstration validates your card and records a simulated transaction only.</p></div>
+</section>
+<section class="section donate-page">
+    <div class="container-wide content-grid">
+        <div class="panel">
+            <h2>Donation details</h2>
+            @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+            {
+                <dialog id="successPopup" class="donate-popup" aria-labelledby="popupTitle">
+                    <span class="donate-tick" aria-hidden="true">&#10003;</span>
+                    <h3 id="popupTitle">Donation successful!</h3>
+                    <p>@Model.SuccessMessage</p>
+                    <small>This is a demo, so no money was charged.</small>
+                    <div class="donate-popup-actions">
+                        <button id="shareGiveAid" class="btn btn-primary" type="button">Share with friends</button>
+                        <a class="btn btn-outline" asp-page="/Invite">Invite friends by email</a>
+                        <form method="dialog"><button class="btn btn-outline" type="submit">OK</button></form>
+                    </div>
+                </dialog>
+            }
+            <form method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                <div class="field"><label asp-for="Input.Cause">Choose a cause</label><select asp-for="Input.Cause" id="cause"><option>Children's Welfare</option><option>Education</option><option>Healthcare</option><option>Disabled Persons</option><option>Women &amp; Youth</option><option>Elderly Care</option></select><span asp-validation-for="Input.Cause" class="field-error"></span></div>
+                <label class="field-label">Donation amount</label>
+                <div class="amount-options"><button type="button" data-amount="25">$25</button><button type="button" data-amount="50" class="active">$50</button><button type="button" data-amount="100">$100</button><button type="button" data-amount="250">$250</button></div>
+                <div class="form-grid">
+                    <div class="field"><label asp-for="Input.Amount">Amount (USD)</label><input asp-for="Input.Amount" id="customAmount" type="number" min="1" max="1000000" step="0.01" value="50" /><span asp-validation-for="Input.Amount" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Input.Frequency">Frequency</label><select asp-for="Input.Frequency" id="frequency"><option>One-time</option><option>Monthly</option></select><span asp-validation-for="Input.Frequency" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Input.Name">Your name</label><input asp-for="Input.Name" autocomplete="name" maxlength="60" /><span asp-validation-for="Input.Name" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Input.Email">Email address</label><input asp-for="Input.Email" type="email" autocomplete="email" /><span asp-validation-for="Input.Email" class="field-error"></span></div>
+                </div>
+                <h3 class="payment-heading">Card details</h3>
+                <p class="form-note"><strong>Demo only: do not enter a real payment card.</strong> The submitted details are validated on the server to demonstrate the form. No charge is made, and the card number and security code are never saved.</p>
+                <div class="field"><label asp-for="Input.CardType">Card type</label><select asp-for="Input.CardType"><option value="">Select credit or debit</option><option>Credit card</option><option>Debit card</option></select><span asp-validation-for="Input.CardType" class="field-error"></span></div>
+                <div class="field"><label asp-for="Input.CardholderName">Name on card</label><input asp-for="Input.CardholderName" autocomplete="off" maxlength="60" /><span asp-validation-for="Input.CardholderName" class="field-error"></span></div>
+                <div class="field"><label asp-for="Input.CardNumber">Card number</label><input asp-for="Input.CardNumber" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 5678 9012 3456" /><small id="cardBrand" aria-live="polite"></small><span asp-validation-for="Input.CardNumber" class="field-error"></span></div>
+                <div class="form-grid">
+                    <div class="field"><label asp-for="Input.Expiry">Expiry (MM/YY)</label><input asp-for="Input.Expiry" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="7" /><span asp-validation-for="Input.Expiry" class="field-error"></span></div>
+                    <div class="field"><label asp-for="Input.SecurityCode">Security code</label><input asp-for="Input.SecurityCode" type="password" inputmode="numeric" autocomplete="off" maxlength="4" /><span asp-validation-for="Input.SecurityCode" class="field-error"></span></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Validate &amp; record donation</button>
+            </form>
+        </div>
+        <aside class="panel donation-summary">
+            <h3>Your impact</h3>
+            <div class="summary-row"><span>Cause</span><strong id="summaryCause">Children's Welfare</strong></div>
+            <div class="summary-row"><span>Amount</span><strong id="summaryAmount">$50</strong></div>
+            <div class="summary-row"><span>Frequency</span><strong id="summaryFrequency">One-time</strong></div>
+            <p class="secure-note">A transaction reference and the card brand/last four digits are recorded for this demo. Full card data is discarded.</p>
+            <a class="btn btn-outline" asp-page="/Invite" style="width:100%;margin-top:.75rem;text-align:center">Invite a friend</a>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+<script>
+(() => {
+  const $ = n => document.getElementById('Input_' + n);
+  const card = $('CardNumber'), exp = $('Expiry'), cvv = $('SecurityCode');
+  const num = v => v.replace(/\D/g, '');
+  const amex = () => /^3[47]/.test(num(card.value));
+
+  function luhn(d) {
+    let s = 0;
+    [...d].reverse().forEach((c, i) => { let n = c * (i % 2 + 1); s += n > 9 ? n - 9 : n; });
+    return s % 10 === 0;
+  }
+
+  card.addEventListener('input', () => {
+    const d = num(card.value).slice(0, /^3[47]/.test(num(card.value)) ? 15 : 19);
+    card.value = /^3[47]/.test(d)
+      ? [d.slice(0, 4), d.slice(4, 10), d.slice(10)].filter(Boolean).join(' ')
+      : d.replace(/(\d{4})(?=\d)/g, '$1 ');
+  });
+  exp.addEventListener('input', e => {
+    let d = num(exp.value);
+    if (/^[2-9]/.test(d)) d = '0' + d;
+    d = d.slice(0, 4);
+    const del = (e.inputType || '').startsWith('delete');
+    exp.value = d.length > 2 || (d.length === 2 && !del) ? d.slice(0, 2) + '/' + d.slice(2) : d;
+  });
+  cvv.addEventListener('input', () => cvv.value = num(cvv.value).slice(0, amex() ? 4 : 3));
+
+  const name = v => /^[\p{L}][\p{L} .'-]{1,59}$/u.test(v);
+  const rules = {
+    Name: [name, 'Sirf letters likhein, kam az kam 2.'],
+    Email: [v => /^[^\s\x40]+\x40[^\s\x40]+\.[a-z]{2,}$/i.test(v), 'Sahi email likhein.'],
+    CardType: [v => v !== '', 'Card type select karein.'],
+    CardholderName: [name, 'Card par likha naam likhein.'],
+    CardNumber: [v => /^\d{13,19}$/.test(num(v)) && !/^(\d)\1+$/.test(num(v)) && luhn(num(v)), 'Card number ghalat hai.'],
+    Expiry: [v => {
+      const m = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(v);
+      if (!m) return false;
+      const now = new Date();
+      const left = (2000 + +m[2] - now.getFullYear()) * 12 + (m[1] - 1 - now.getMonth());
+      return left >= 0 && left <= 240;
+    }, 'Expiry ghalat ya guzar chuki hai.'],
+    SecurityCode: [v => new RegExp(amex() ? '^\\d{4}$' : '^\\d{3}$').test(v), 'CVV ghalat hai (Amex 4, baqi 3 digits).']
+  };
+
+  function check(key) {
+    const el = $(key);
+    let box = document.getElementById(key + 'Msg');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = key + 'Msg';
+      box.className = 'field-error';
+      el.parentNode.appendChild(box);
+    }
+    const ok = rules[key][0](el.value.trim());
+    box.textContent = ok ? '' : rules[key][1];
+    el.setAttribute('aria-invalid', !ok);
+    return ok;
+  }
+
+  Object.keys(rules).forEach(k => $(k).addEventListener('blur', () => check(k)));
+  card.form.addEventListener('submit', e => {
+    const bad = Object.keys(rules).filter(k => !check(k));
+    if (bad.length) { e.preventDefault(); e.stopImmediatePropagation(); $(bad[0]).focus(); }
+  });
+})();
+document.getElementById('successPopup')?.showModal();
+document.getElementById('shareGiveAid')?.addEventListener('click', async () => {
+  const shareData = {
+    title: 'GiveAid',
+    text: 'Support community education, healthcare and family programmes with GiveAid.',
+    url: window.location.origin + '/Invite'
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        window.open('mailto:?subject=' + encodeURIComponent(shareData.title) +
+          '&body=' + encodeURIComponent(shareData.text + '\n\n' + shareData.url), '_self');
+      }
+    }
+  } else {
+    window.open('mailto:?subject=' + encodeURIComponent(shareData.title) +
+      '&body=' + encodeURIComponent(shareData.text + '\n\n' + shareData.url), '_self');
+  }
+});
+</script>
+}

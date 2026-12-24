@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GiveAid</title>
+    <meta name="description" content="GiveAid helps communities fund education, healthcare and essential support." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+            <div class="container-wide">
+                <a class="brand" asp-page="/Index" aria-label="GiveAid home">
+                    <span class="brand-mark"><span>G</span></span>
+                    <span>Give<span>Aid</span></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav nav-center">
+                        <li><a class="nav-link" asp-page="/Index">Home</a></li>
+                        <li><a class="nav-link" asp-page="/Donate">Donate</a></li>
+                        <li><a class="nav-link" asp-page="/Programs">Programs</a></li>
+                        <li><a class="nav-link" asp-page="/HelpCentre">Help Centre</a></li>
+                        <li><a class="nav-link" asp-page="/About">About us</a></li>
+                        <li><a class="nav-link" asp-page="/Partners">Partners</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a class="login-link" asp-page="/Contact">Contact</a>
+                        <a class="btn btn-primary btn-sm" asp-page="/Register">Join GiveAid</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>@RenderBody()</main>
+
+    <footer class="footer">
+        <div class="container-wide">
+            <div class="footer-grid">
+                <div>
+                    <a class="brand brand-light" asp-page="/Index"><span class="brand-mark"><span>G</span></span><span>Give<span>Aid</span></span></a>
+                    <p>Together, we can create lasting change and give every community a fair chance to thrive.</p>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <a asp-page="/About">About us</a>
+                    <a asp-page="/Programs">Our programmes</a>
+                    <a asp-page="/Partners">Our partners</a>
+                    <a asp-page="/Gallery">Photo gallery</a>
+                </div>
+                <div>
+                    <h3>Take action</h3>
+                    <a asp-page="/Donate">Make a donation</a>
+                    <a asp-page="/Register">Join GiveAid</a>
+                    <a asp-page="/Invite">Invite a friend</a>
+                    <a asp-page="/HelpCentre">Raise a query</a>
+                    <a asp-page="/Contact">Contact us</a>
+                </div>
+                <div>
+                    <h3>Stay connected</h3>
+                    <p>Get in touch to learn about projects, volunteering and ways to support our work.</p>
+                    <a class="footer-cta" asp-page="/Contact">Talk with our team <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; @DateTime.Now.Year GiveAid Foundation</span>
+                <div><a asp-page="/Privacy">Privacy</a><a asp-page="/Contact">Contact</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
